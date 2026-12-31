@@ -100,19 +100,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       height: 70px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
+      flex: 0 1 auto;
+      overflow: hidden;
     }
     .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: #0B162C;
       border: 1.5px solid rgba(245, 158, 11, 0.55);
       display: grid;
@@ -120,14 +122,24 @@
       flex-shrink: 0;
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.16);
     }
-    .brand-text { line-height: 1.15; min-width: 0; }
+    .brand-text {
+      line-height: 1.15;
+      min-width: 0;
+      overflow: hidden;
+    }
     .brand-title {
       font-weight: 900;
-      font-size: 0.92rem;
-      letter-spacing: 0.03em;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .brand-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
     .brand-badge {
@@ -138,29 +150,32 @@
       color: var(--amber);
       border: 1px solid rgba(245, 158, 11, 0.35);
       font-weight: 800;
+      flex-shrink: 0;
     }
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
     .nav-pills {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       background: var(--bg-elev);
       border: 1px solid var(--border);
       padding: 4px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
     .nav-pills a {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       transition: all 0.2s;
       white-space: nowrap;
@@ -178,16 +193,19 @@
     }
     .icon-btn {
       height: 36px;
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-elev);
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: border-color 0.2s, transform 0.15s;
     }
     .icon-btn:hover { border-color: var(--amber); }
@@ -204,10 +222,18 @@
       padding: 11px 18px;
       border-radius: 10px;
       border: none;
+      white-space: nowrap;
       box-shadow: 0 10px 24px -8px rgba(245, 158, 11, 0.55);
       transition: transform 0.15s, filter 0.2s;
     }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-primary.hdr-cta {
+      padding: 8px 13px;
+      font-size: 0.76rem;
+      height: 36px;
+      border-radius: 9px;
+    }
 
     .btn-secondary {
       display: inline-flex;
@@ -225,20 +251,24 @@
     }
     .btn-secondary:hover { border-color: var(--amber); transform: translateY(-1px); }
 
-    .menu-toggle { display: none; }
+    .menu-toggle { display: none; width: 36px; padding: 0; font-size: 1rem; }
     .mobile-drawer {
       display: none;
       border-top: 1px solid var(--border);
       background: var(--bg-elev);
-      padding: 14px 20px 18px;
+      padding: 12px 20px 18px;
     }
     .mobile-drawer.open { display: block; }
-    .mobile-drawer a {
+    .mobile-drawer a.drawer-link {
       display: block;
-      padding: 10px 0;
+      padding: 11px 0;
       font-weight: 600;
       font-size: 0.92rem;
       border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer .drawer-cta {
+      margin-top: 14px;
+      width: 100%;
     }
 
     /* Sections */
@@ -578,16 +608,37 @@
       display: none;
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1200px) {
+      .nav-pills a { padding: 6px 9px; font-size: 0.74rem; }
+      .brand-title { font-size: 0.84rem; }
+      .brand-sub { font-size: 0.65rem; }
+    }
+    @media (max-width: 1100px) {
       .nav-pills { display: none; }
       .menu-toggle { display: inline-flex; }
       .hero-grid { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
+      .nav-wrap { height: 62px; gap: 10px; }
+      .logo-box { width: 36px; height: 36px; border-radius: 9px; }
+      .logo-box svg { width: 22px; height: 22px; }
+      .brand-title { font-size: 0.82rem; }
+      .brand-badge { display: none; }
+      .brand-sub { font-size: 0.64rem; }
+      .btn-primary.hdr-cta { display: none; }
+      .nav-actions { gap: 6px; }
+      .icon-btn { height: 34px; padding: 0 8px; font-size: 0.72rem; }
+      .menu-toggle { width: 34px; }
       .grid-2, .grid-3, .grid-4, .hero-metrics { grid-template-columns: 1fr; }
       section { padding: 52px 0; }
+    }
+    @media (max-width: 420px) {
+      .container { padding: 0 14px; }
+      .brand-title { font-size: 0.76rem; letter-spacing: 0; }
       .brand-sub { display: none; }
+      .icon-btn { height: 32px; padding: 0 7px; font-size: 0.69rem; }
+      .menu-toggle { width: 32px; }
     }
   </style>
 </head>
@@ -598,7 +649,7 @@
     <div class="container nav-wrap">
       <a href="#top" class="brand">
         <div class="logo-box" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <polygon points="32,6 58,54 6,54" fill="#F59E0B"/>
             <polygon points="32,18 49,51 15,51" fill="#0EA5E9"/>
             <polygon points="32,30 41,49 23,49" fill="#10B981"/>
@@ -607,30 +658,31 @@
         </div>
         <div class="brand-text">
           <div class="brand-title">
-            ACHALA ANVIKSHIKI LAB <span class="brand-badge mono">AAL</span>
+            <span class="brand-name">ACHALA ANVIKSHIKI LAB</span>
+            <span class="brand-badge mono">AAL</span>
           </div>
-          <div class="brand-sub">First-Principles Why Wall • Achala Enterprises, Bengaluru</div>
+          <div class="brand-sub">First-Principles Why Wall • Bengaluru</div>
         </div>
       </a>
 
       <nav class="nav-pills" aria-label="Primary navigation">
-        <a href="#hubs">Live Hubs</a>
-        <a href="#modules">4 Modules</a>
+        <a href="#hubs">Hubs</a>
+        <a href="#modules">Modules</a>
         <a href="#booklets">Booklets</a>
         <a href="#personas">Personas</a>
         <a href="#pricing">Pricing</a>
-        <a href="#safety">DPDP &amp; Safety</a>
-        <a href="#pilot">Book Pilot</a>
+        <a href="#safety">Safety</a>
+        <a href="#pilot">Pilot</a>
       </nav>
 
       <div class="nav-actions">
         <button id="langToggle" class="icon-btn" title="Switch Language (English / Kannada)">
-          <span class="mono">EN</span> / <span class="kn-font">ಕನ್ನಡ</span>
+          <span class="mono">EN</span>/<span class="kn-font">ಕನ್ನಡ</span>
         </button>
-        <button id="themeToggle" class="icon-btn" title="Toggle Obsidian Dark / Paper Light">
-          ☀ / ☾
+        <button id="themeToggle" class="icon-btn" title="Toggle Obsidian Dark / Paper Light" aria-label="Toggle theme">
+          ☀/☾
         </button>
-        <a href="https://lab.achalaenterprises.in/hub/open" target="_blank" rel="noopener" class="btn-primary" style="padding:8px 14px; font-size:0.78rem;">
+        <a href="https://lab.achalaenterprises.in/hub/open" target="_blank" rel="noopener" class="btn-primary hdr-cta">
           Open Live Hub ↗
         </a>
         <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle Menu">☰</button>
@@ -638,13 +690,16 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="#hubs" onclick="closeDrawer()">Live Bengaluru Hubs</a>
-      <a href="#modules" onclick="closeDrawer()">4-Module Architecture</a>
-      <a href="#booklets" onclick="closeDrawer()">Edition #01 Trap Booklets (₹99)</a>
-      <a href="#personas" onclick="closeDrawer()">Stakeholder Playbook</a>
-      <a href="#pricing" onclick="closeDrawer()">Free vs. Pro &amp; Pilot Pricing</a>
-      <a href="#safety" onclick="closeDrawer()">DPDP 2027 &amp; Tele-MANAS Safety</a>
-      <a href="#pilot" onclick="closeDrawer()">Book 14-Day ₹0 Pilot</a>
+      <a class="drawer-link" href="#hubs" onclick="closeDrawer()">Live Bengaluru Hubs</a>
+      <a class="drawer-link" href="#modules" onclick="closeDrawer()">4-Module Architecture</a>
+      <a class="drawer-link" href="#booklets" onclick="closeDrawer()">Edition #01 Trap Booklets (₹99)</a>
+      <a class="drawer-link" href="#personas" onclick="closeDrawer()">Stakeholder Playbook</a>
+      <a class="drawer-link" href="#pricing" onclick="closeDrawer()">Free vs. Pro &amp; Pilot Pricing</a>
+      <a class="drawer-link" href="#safety" onclick="closeDrawer()">DPDP 2027 &amp; Tele-MANAS Safety</a>
+      <a class="drawer-link" href="#pilot" onclick="closeDrawer()">Book 14-Day ₹0 Pilot</a>
+      <a href="https://lab.achalaenterprises.in/hub/open" target="_blank" rel="noopener" class="btn-primary drawer-cta">
+        Open Live Hub ↗
+      </a>
     </div>
   </header>
 
